@@ -9,8 +9,8 @@ router.get('/premios', async (req, res) => {
     const db = await connectToDatabase();
     const realityShows = await db.collection('reality_shows').find({}, {
       projection: {
-        _id: 0,
         nome_reality: 1,
+        'participantes._id': 1,
         'participantes.nome_participante': 1,
         'participantes.premios_ganhos': 1
       }
