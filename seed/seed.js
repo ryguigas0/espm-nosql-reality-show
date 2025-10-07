@@ -49,6 +49,20 @@ async function main() {
     console.log(`${premiosData.length} documents were inserted into the "premios" collection.`);
 
     const realityShowsCollection = db.collection('reality_shows');
+
+    // Assign a prize to the first participant of the first show for testing
+    if (realityShowsData.length > 0 && realityShowsData[0].participantes.length > 0 && premiosData.length > 0) {
+      const prize_to_assign = premiosData.find(p => p.valor === 70000);
+      if (prize_to_assign) {
+        realityShowsData[0].participantes[0].premios_ganhos = [{
+          premio_id: new (require('mongodb').ObjectId)(),
+          data_recebimento: new Date(),
+          nome_premio: prize_to_assign.nome_premio,
+          valor: prize_to_assign.valor
+        }];
+      }
+    }
+
     // Convert date strings to Date objects and add votes/premios_ganhos fields
     const showsWithDates = realityShowsData.map(show => ({
       ...show,
@@ -56,8 +70,8 @@ async function main() {
         ...p,
         _id: new (require('mongodb').ObjectId)(),
         data_nascimento: new Date(p.data_nascimento),
-        votos: 0,
-        premios_ganhos: []
+        votos: p.votos || 0,
+        premios_ganhos: p.premios_ganhos || []
       }))
     }));
     await realityShowsCollection.insertMany(showsWithDates);
