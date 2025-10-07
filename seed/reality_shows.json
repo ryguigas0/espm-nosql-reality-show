@@ -1,0 +1,53 @@
+[
+  {
+    "nome_reality": "A Fazenda",
+    "emissora": "Record",
+    "audiencia": 15,
+    "participantes": [
+      { "nome_participante": "João Silva", "data_nascimento": "1990-01-15" },
+      { "nome_participante": "Maria Oliveira", "data_nascimento": "1992-05-20" },
+      { "nome_participante": "Pedro Santos", "data_nascimento": "1988-11-30" },
+      { "nome_participante": "Ana Costa", "data_nascimento": "1995-07-22" },
+      { "nome_participante": "Carlos Pereira", "data_nascimento": "1991-03-10" },
+      { "nome_participante": "Mariana Ferreira", "data_nascimento": "1998-09-05" },
+      { "nome_participante": "José Almeida", "data_nascimento": "1985-12-01" },
+      { "nome_participante": "Fernanda Lima", "data_nascimento": "1993-02-18" },
+      { "nome_participante": "Ricardo Souza", "data_nascimento": "1996-06-25" },
+      { "nome_participante": "Beatriz Rocha", "data_nascimento": "1999-10-12" }
+    ]
+  },
+  {
+    "nome_reality": "Big Brother Brasil",
+    "emissora": "Globo",
+    "audiencia": 25,
+    "participantes": [
+      { "nome_participante": "Antônio Martins", "data_nascimento": "1994-08-11" },
+      { "nome_participante": "Bruna Gomes", "data_nascimento": "1997-04-14" },
+      { "nome_participante": "César Rodrigues", "data_nascimento": "1989-01-28" },
+      { "nome_participante": "Daniela Barbosa", "data_nascimento": "1990-10-03" },
+      { "nome_participante": "Eduardo Nunes", "data_nascimento": "1992-07-19" },
+      { "nome_participante": "Flávia Cunha", "data_nascimento": "2000-03-29" },
+      { "nome_participante": "Gustavo Dias", "data_nascimento": "1987-05-09" },
+      { "nome_participante": "Helena Pinto", "data_nascimento": "1995-11-07" },
+      { "nome_participante": "Igor Teixeira", "data_nascimento": "1998-08-23" },
+      { "nome_participante": "Juliana Carvalho", "data_nascimento": "1999-12-31" }
+    ]
+  },
+  {
+    "nome_reality": "MasterChef Brasil",
+    "emissora": "Band",
+    "audiencia": 10,
+    "participantes": [
+      { "nome_participante": "Larissa Mendes", "data_nascimento": "1986-02-24" },
+      { "nome_participante": "Marcos Jesus", "data_nascimento": "1991-09-17" },
+      { "nome_participante": "Natália Ramos", "data_nascimento": "1993-06-08" },
+      { "nome_participante": "Otávio Castro", "data_nascimento": "1984-04-01" },
+      { "nome_participante": "Patrícia Moreira", "data_nascimento": "1994-12-20" },
+      { "nome_participante": "Quintino Aires", "data_nascimento": "1980-07-07" },
+      { "nome_participante": "Renata Neves", "data_nascimento": "1997-10-15" },
+      { "nome_participante": "Sérgio Sampaio", "data_nascimento": "1990-08-02" },
+      { "nome_participante": "Tatiane Correia", "data_nascimento": "1996-05-26" },
+      { "nome_participante": "Ulisses Brandão", "data_nascimento": "1992-11-11" }
+    ]
+  }
+]

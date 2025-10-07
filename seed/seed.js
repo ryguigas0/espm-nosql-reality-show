@@ -1,0 +1,72 @@
+const { MongoClient } = require('mongodb');
+const fs = require('fs');
+const path = require('path');
+
+const url = 'mongodb://root:rootpassword@localhost:27017';
+const client = new MongoClient(url);
+const dbName = 'reality_show_db';
+
+const realityShowsData = JSON.parse(fs.readFileSync(path.join(__dirname, 'reality_shows.json'), 'utf8'));
+const premiosData = JSON.parse(fs.readFileSync(path.join(__dirname, 'premios.json'), 'utf8'));
+const realityShowSchema = JSON.parse(fs.readFileSync(path.join(__dirname, '../src/reality_show_schema.json'), 'utf8'));
+
+async function main() {
+  try {
+    await client.connect();
+    console.log('Connected successfully to server');
+    const db = client.db(dbName);
+
+    // Drop collections if they exist to ensure a clean slate
+    try {
+      await db.collection('reality_shows').drop();
+      console.log('Collection "reality_shows" dropped.');
+    } catch (err) {
+      if (err.codeName !== 'NamespaceNotFound') {
+        throw err;
+      }
+    }
+    try {
+      await db.collection('premios').drop();
+      console.log('Collection "premios" dropped.');
+    } catch (err) {
+      if (err.codeName !== 'NamespaceNotFound') {
+        throw err;
+      }
+    }
+
+    // Create collections with validators
+    await db.createCollection('premios');
+    await db.createCollection('reality_shows', {
+      validator: realityShowSchema
+    });
+    console.log('Collections created with validators.');
+
+    // Insert data
+    const premiosCollection = db.collection('premios');
+    await premiosCollection.insertMany(premiosData);
+    console.log(`${premiosData.length} documents were inserted into the "premios" collection.`);
+
+    const realityShowsCollection = db.collection('reality_shows');
+    // Convert date strings to Date objects and add votes/premios_ganhos fields
+    const showsWithDates = realityShowsData.map(show => ({
+      ...show,
+      participantes: show.participantes.map(p => ({
+        ...p,
+        _id: new (require('mongodb').ObjectId)(),
+        data_nascimento: new Date(p.data_nascimento),
+        votos: 0,
+        premios_ganhos: []
+      }))
+    }));
+    await realityShowsCollection.insertMany(showsWithDates);
+    console.log(`${showsWithDates.length} documents were inserted into the "reality_shows" collection.`);
+
+  } catch (err) {
+    console.error(err);
+  } finally {
+    await client.close();
+    console.log('Connection closed.');
+  }
+}
+
+main();
