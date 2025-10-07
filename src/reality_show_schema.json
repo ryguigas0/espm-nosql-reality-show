@@ -1,0 +1,65 @@
+{
+    "bsonType": "object",
+    "required": ["nome_reality", "emissora", "participantes"],
+    "properties": {
+      "nome_reality": {
+        "bsonType": "string",
+        "description": "must be a string and is required"
+      },
+      "emissora": {
+        "bsonType": "string",
+        "description": "must be a string and is required"
+      },
+      "audiencia": {
+        "bsonType": "number",
+        "description": "must be a number"
+      },
+      "participantes": {
+        "bsonType": "array",
+        "description": "must be an array and is required",
+        "items": {
+          "bsonType": "object",
+          "required": ["nome_participante", "data_nascimento"],
+          "properties": {
+            "nome_participante": {
+              "bsonType": "string",
+              "description": "must be a string and is required"
+            },
+            "data_nascimento": {
+              "bsonType": "date",
+              "description": "must be a date and is required"
+            },
+            "votos": {
+              "bsonType": "number",
+              "description": "must be a number"
+            },
+            "premios_ganhos": {
+              "bsonType": "array",
+              "items": {
+                "bsonType": "object",
+                "required": ["premio_id", "data_recebimento", "nome_premio", "valor"],
+                "properties": {
+                  "premio_id": {
+                    "bsonType": "objectId",
+                    "description": "must be an objectId and is required"
+                  },
+                  "data_recebimento": {
+                    "bsonType": "date",
+                    "description": "must be a date and is required"
+                  },
+                  "nome_premio": {
+                    "bsonType": "string",
+                    "description": "must be a string and is required"
+                  },
+                  "valor": {
+                    "bsonType": "number",
+                    "description": "must be a number and is required"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }

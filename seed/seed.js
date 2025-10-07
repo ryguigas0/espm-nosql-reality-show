@@ -1,10 +1,12 @@
+require('dotenv').config();
 const { MongoClient } = require('mongodb');
 const fs = require('fs');
 const path = require('path');
 
-const url = 'mongodb://root:rootpassword@localhost:27017';
+const { MONGO_INITDB_ROOT_USERNAME, MONGO_INITDB_ROOT_PASSWORD, MONGO_HOST, MONGO_PORT, MONGO_DB } = process.env;
+
+const url = `mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@${MONGO_HOST}:${MONGO_PORT}`;
 const client = new MongoClient(url);
-const dbName = 'reality_show_db';
 
 const realityShowsData = JSON.parse(fs.readFileSync(path.join(__dirname, 'reality_shows.json'), 'utf8'));
 const premiosData = JSON.parse(fs.readFileSync(path.join(__dirname, 'premios.json'), 'utf8'));
@@ -14,7 +16,7 @@ async function main() {
   try {
     await client.connect();
     console.log('Connected successfully to server');
-    const db = client.db(dbName);
+    const db = client.db(MONGO_DB);
 
     // Drop collections if they exist to ensure a clean slate
     try {
@@ -37,7 +39,7 @@ async function main() {
     // Create collections with validators
     await db.createCollection('premios');
     await db.createCollection('reality_shows', {
-      validator: realityShowSchema
+      validator: { $jsonSchema: realityShowSchema }
     });
     console.log('Collections created with validators.');
 
