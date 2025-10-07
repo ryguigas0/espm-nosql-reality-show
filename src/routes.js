@@ -56,7 +56,7 @@ router.get('/idade/:nome_reality', async (req, res) => {
     const maisNovo = participantesComIdade.reduce((min, p) => p.idade < min.idade ? p : min, participantesComIdade[0]);
     const maisVelho = participantesComIdade.reduce((max, p) => p.idade > max.idade ? p : max, participantesComIdade[0]);
 
-    res.json({ nome_reality, mais_novo, mais_velho });
+    res.json({ nome_reality, maisNovo, maisVelho });
 
   } catch (err) {
     console.error('Error fetching age data:', err);

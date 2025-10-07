@@ -1,0 +1,150 @@
+type: collection.insomnia.rest/5.0
+name: Reality Show API
+meta:
+  id: wrk_db0f6c78eb0144fbb771c23c55d5e609
+  created: 1759801110695
+  modified: 1759801110695
+  description: ""
+collection:
+  - url: "{{ _.base_url }}/idade/Big Brother Brasil"
+    name: Get Idade by Reality
+    meta:
+      id: req_66216cee1d5148baaeef7fa929f57eda
+      created: 1696633200000
+      modified: 1696633200000
+      isPrivate: false
+      description: ""
+      sortKey: -90
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.base_url }}/audiencia"
+    name: Get Total Audiencia
+    meta:
+      id: req_6f3771338e1b4ab7bdec9b81e03b01f8
+      created: 1696633200000
+      modified: 1696633200000
+      isPrivate: false
+      description: ""
+      sortKey: -60
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.base_url }}/votar/68e46f532ad6d2f4bcb6215c/68e46f532ad6d2f4bcb6213f"
+    name: Post Vote
+    meta:
+      id: req_706edce09a1c4927b3886bf0ecaf4c66
+      created: 1696633200000
+      modified: 1759801458042
+      isPrivate: false
+      description: Remember to replace REALITY_ID_HERE and PARTICIPANTE_ID_HERE with
+        actual IDs from your database.
+      sortKey: -40
+    method: POST
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.base_url }}/premios"
+    name: Get Premios
+    meta:
+      id: req_7f503e48139142abbb6dd63b4864cd43
+      created: 1696633200000
+      modified: 1759801202019
+      isPrivate: false
+      description: ""
+      sortKey: -100
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.base_url }}/maior/50000"
+    name: Get Shows by Prize Value
+    meta:
+      id: req_bdb8a58be55d4c67a199e01a6412cb7c
+      created: 1696633200000
+      modified: 1696633200000
+      isPrivate: false
+      description: ""
+      sortKey: -80
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.base_url }}/total"
+    name: Get Total Prizes per Show
+    meta:
+      id: req_cc8e6beb10614a9da14fb730f9b58d35
+      created: 1696633200000
+      modified: 1696633200000
+      isPrivate: false
+      description: ""
+      sortKey: -70
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+  - url: "{{ _.base_url }}/votos/68e46f532ad6d2f4bcb6215c"
+    name: Get Votes for Reality
+    meta:
+      id: req_ddda0167186d40448df65c6a1d20d856
+      created: 1696633200000
+      modified: 1759801476794
+      isPrivate: false
+      description: Remember to replace REALITY_ID_HERE with an actual ID from your database.
+      sortKey: -50
+    method: GET
+    settings:
+      renderRequestBody: true
+      encodeUrl: true
+      followRedirects: global
+      cookies:
+        send: true
+        store: true
+      rebuildPath: true
+cookieJar:
+  name: Default Jar
+  meta:
+    id: jar_4bcd8f379642ccd001fe1e43b012a25c4ef410f6
+    created: 1759801112384
+    modified: 1759801112384
+environments:
+  name: Base Environment
+  meta:
+    id: env_c775871af16345e69e9d800dc9febb76
+    created: 1696633200000
+    modified: 1696633200000
+    isPrivate: false
+  data:
+    base_url: http://localhost:3000/api
